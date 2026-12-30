@@ -1,0 +1,182 @@
+.setup {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.setup > header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding-left: 18px;
+  -webkit-app-region: drag;
+}
+.setup > header .controls {
+  margin: 0 12px 0 auto;
+}
+.setup > main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  gap: 12px;
+  min-height: 0;
+  padding: 4px 14px 14px;
+}
+/* The planet rises out of the corner of the left panel. */
+.setup-mark {
+  position: absolute;
+  z-index: -1;
+  right: -150px;
+  bottom: -40px;
+  width: 440px;
+  opacity: 0.07;
+  animation: float 14s ease-in-out infinite alternate;
+}
+@keyframes float {
+  from {
+    translate: -8px 8px;
+    rotate: -3deg;
+  }
+  to {
+    translate: 8px -8px;
+    rotate: 3deg;
+  }
+}
+.setup section {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 24px 26px;
+  border-radius: var(--radius);
+  animation: enter 0.7s var(--spring) backwards;
+}
+.setup-right {
+  animation-delay: 0.07s !important;
+}
+@keyframes enter {
+  from {
+    translate: 0 26px;
+    scale: 0.97;
+  }
+}
+.chip {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 8px;
+  background: var(--fill);
+}
+.setup-hero {
+  margin: auto 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.setup-hero .big {
+  color: var(--text);
+  font-size: 60px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+.rolling {
+  display: flex;
+}
+.rolling span {
+  height: 1em;
+  margin: 0.06em 0;
+  line-height: 1;
+  overflow: hidden;
+  mask: linear-gradient(transparent, #000 12% 88%, transparent);
+}
+.rolling i {
+  display: block;
+  font-style: normal;
+  transition: translate 0.5s var(--ease);
+}
+.rolling b {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+.rolling em {
+  line-height: 1;
+  margin: 0.06em 0;
+}
+.setup-hero .bar {
+  margin-top: 16px;
+}
+.setup-left h2 {
+  max-width: 270px;
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.setup-left h2 span {
+  color: var(--dim);
+}
+.setup-right h1 {
+  font-size: 21px;
+}
+.setup .sub {
+  margin: 4px 0 14px;
+  color: var(--muted);
+}
+.files {
+  flex: 1;
+}
+.files li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  border-bottom: 1px solid var(--edge);
+  transition: opacity 0.3s;
+  animation: rise 0.5s var(--ease) backwards;
+}
+.files li:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.files li:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.files li:last-child {
+  border: 0;
+}
+.files .waiting {
+  opacity: 0.55;
+}
+.files strong,
+.files span {
+  display: block;
+}
+.files span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.files li > .icon {
+  color: var(--good);
+  animation: check 0.5s var(--spring);
+}
+.files li > b {
+  font-variant-numeric: tabular-nums;
+}
+@keyframes check {
+  from {
+    scale: 0;
+    rotate: -30deg;
+  }
+}
+.setup-error {
+  margin-bottom: 12px;
+  color: var(--bad);
+  user-select: text;
+}
+.setup-right .btn + .btn {
+  margin-top: 8px;
+}
